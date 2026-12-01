@@ -8,7 +8,7 @@ FAMILIES = [
         "Architecture", "Workforce", "Scheduling", "Dispatch console", "Maintenance", "Mobile", "Execution",
         "Inventory", "Assets", "Customer", "Access", "Integration", "Analytics", "Agentforce", "Troubleshooting"]),
     ("PLATFORM", "#4ade80", ["Apex", "LWC", "Flow", "Security", "Architecture"]),
-    ("DELIVERY", "#fbbf24", ["Quality audit", "Ticket delivery", "Release watch"]),
+    ("DELIVERY", "#fbbf24", ["Quality audit", "Dependency map", "Ticket delivery", "Release watch"]),
     ("KNOWLEDGE", "#c4b5fd", ["Live docs", "Knowledge grounding"]),
 ]
 PANEL_X, PANEL_W, PAD, CHIP_H, GAP = 716, 520, 18, 26, 6

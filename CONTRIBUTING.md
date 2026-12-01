@@ -26,6 +26,7 @@ Thanks for helping make this plugin more useful for Salesforce and Field Service
 
 ```sh
 python3 assets/build_banner.py        # only if you added or removed an agent or a skill
+python3 scripts/build_adapters.py        # regenerate client agent files after editing agents/
 python3 -m unittest discover -s tests -v
 claude plugin validate . --strict
 ```

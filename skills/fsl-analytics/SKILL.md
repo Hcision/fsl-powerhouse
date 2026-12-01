@@ -5,6 +5,8 @@ description: Design or review Field Service reporting, including custom report t
 
 # Field Service analytics, reporting and KPIs
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md`. From `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json`, select only the topics needed among fsl-analytics, fsl-core, fsl-scheduling. Follow links to the specific official page and record the verification date, applicability and environment. Ask for missing decisive evidence when it blocks a safe implementation.
 
 1. Define each KPI with its formula, source objects and fields, time zone, and the status values that count. Record who owns the definition.

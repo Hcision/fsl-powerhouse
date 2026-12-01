@@ -5,7 +5,11 @@ description: Design, implement or review Apex code, including triggers, SOQL and
 
 # Apex, SOQL, async processing, integrations and automated tests
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md`. From `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json`, select only the topics needed among apex, platform, architecture, delivery. Follow links to the specific official page and record the verification date, applicability and environment. Ask for missing decisive evidence when it blocks a safe implementation.
+
+Before proposing custom work, apply `${CLAUDE_PLUGIN_ROOT}/knowledge/standard-first.md`: trace what already runs with the `salesforce-dependency-map` skill, check standard features and existing components, and state the trade-off when custom work is still needed.
 
 1. Trace transaction boundaries, entry points, sharing and user permissions. Model query, DML, CPU, heap and callout budgets with realistic record counts.
 2. Review trigger bulkification, recursion and re-entry, collection use, query selectivity, error handling, locking and retry idempotency. Select asynchronous primitives using current documented semantics.

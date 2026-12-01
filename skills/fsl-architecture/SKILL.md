@@ -5,7 +5,11 @@ description: Design or review an end-to-end Salesforce Field Service (FSL) solut
 
 # Field Service architecture and end-to-end configuration
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md`. From `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json`, select only the topics needed among fsl-core, architecture, release. Follow links to the specific official page and record the verification date, applicability and environment. Ask for missing decisive evidence when it blocks a safe implementation.
+
+Before proposing custom work, apply `${CLAUDE_PLUGIN_ROOT}/knowledge/standard-first.md`: trace what already runs with the `salesforce-dependency-map` skill, check standard features and existing components, and state the trade-off when custom work is still needed.
 
 1. Map work orders, line items, appointments, work types, assets, locations, service territories, resource memberships, shifts/operating hours, skills and assigned resources. Identify ownership, sharing and routing boundaries.
 2. Walk intake → work planning → booking → dispatch → mobile execution → service report → closure. Review work plans and steps, entitlements, assets, inventory, warranties, crews, maps, reporting and customer communications where relevant.

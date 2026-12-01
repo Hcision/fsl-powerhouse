@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fslp-map"
+version = "1.0.0"
+description = "Searchable dependency map of a Salesforce DX project: Apex, Flow, LWC, fields, permission sets and 2GP packages, with Field Service process context."
+readme = "tools/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Hcision" }]
+keywords = ["salesforce", "field-service", "fsl", "sfdx", "dependency-graph", "impact-analysis"]
+
+[project.urls]
+Repository = "https://github.com/Hcision/fsl-powerhouse"
+
+[project.scripts]
+fslp-map = "fslp_map:main"
+
+[tool.setuptools]
+package-dir = { "" = "tools" }
+packages = ["fslp_map"]
+
+[tool.setuptools.package-data]
+fslp_map = ["fsl-processes.json"]

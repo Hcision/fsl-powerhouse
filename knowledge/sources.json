@@ -568,5 +568,17 @@
     "id": "mobile-offline-guide",
     "title": "Mobile and Offline Developer Guide",
     "url": "https://developer.salesforce.com/docs/atlas.en-us.mobile_offline.meta/mobile_offline/intro.htm"
+  },
+  {
+    "topic": "apex",
+    "id": "apex-order-of-execution",
+    "title": "Triggers and Order of Execution",
+    "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+  },
+  {
+    "topic": "lwc",
+    "id": "lwc-schema-imports",
+    "title": "Import References to Salesforce Objects and Fields",
+    "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-schema.html"
   }
 ]

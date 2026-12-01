@@ -1,0 +1,8 @@
+{
+  "packageDirectories": [
+    { "path": "fsl-core", "package": "FSL Core", "versionNumber": "1.0.0.NEXT", "default": true },
+    { "path": "fsl-maintenance", "package": "FSL Maintenance", "versionNumber": "1.0.0.NEXT", "dependencies": [{ "package": "FSL Core" }] }
+  ],
+  "namespace": "",
+  "sourceApiVersion": "62.0"
+}
