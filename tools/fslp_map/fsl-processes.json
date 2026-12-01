@@ -1,0 +1,76 @@
+{
+  "note": "Field Service business processes and the records each one inserts or updates. fslp-map uses this to tell which triggers and record-triggered flows in a project run inside a process. Facts in notes come from the linked skill's reference.md, read from official Salesforce pages.",
+  "processes": [
+    {
+      "id": "preventive-maintenance-generation",
+      "name": "Preventive maintenance: work order generation",
+      "skill": "fsl-preventive-maintenance",
+      "summary": "A maintenance plan generates a batch of work orders, and depending on the generation method, work order line items and service appointments.",
+      "reads": ["MaintenancePlan", "MaintenanceAsset", "MaintenanceWorkRule"],
+      "dml": {"WorkOrder": ["insert"], "WorkOrderLineItem": ["insert"], "ServiceAppointment": ["insert"]},
+      "notes": [
+        "One generation creates at most 2,600 work orders per maintenance plan.",
+        "A plan generates one batch at a time; WorkOrderGenerationStatus shows NotStarted, InProgress, Completed or Unsuccessful.",
+        "With maintenance assets, the next date advances on each asset, not on the plan.",
+        "Code can start generation with the standard action generateWorkOrders, passing the plan ID as recordId."
+      ],
+      "org_checks": [
+        "Which generation method each plan uses (WorkOrderGenerationMethod and SvcApptGenerationMethod), because it decides which records are inserted.",
+        "Whether DoesAutoGenerateWorkOrders is on, and which user context runs automatic generation in your org.",
+        "Generate one plan in a sandbox and confirm WorkOrderGenerationStatus ends as Completed."
+      ],
+      "order_source": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+    },
+    {
+      "id": "scheduling-and-dispatch",
+      "name": "Scheduling and dispatch",
+      "skill": "fsl-scheduling",
+      "summary": "Appointments are booked, scheduled, optimized and dispatched; the managed package writes service appointments and assigned resources.",
+      "reads": ["ServiceTerritory", "ServiceResource", "WorkType", "OperatingHours"],
+      "dml": {"ServiceAppointment": ["insert", "update"], "AssignedResource": ["insert", "update", "delete"]},
+      "notes": [
+        "FSL.ScheduleService.schedule handles one appointment per call.",
+        "Scheduling from a platform event runs as Automated Process unless a user is configured, and that user cannot schedule.",
+        "The managed package ships its own triggers on Service Appointment and Assigned Resource."
+      ],
+      "org_checks": [
+        "Whether the territory uses Enhanced Scheduling and Optimization, because callouts and synchronous behavior differ.",
+        "The scheduling policy and work rules used by the code path under test."
+      ],
+      "order_source": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+    },
+    {
+      "id": "work-execution",
+      "name": "Work execution and closure",
+      "skill": "fsl-operations",
+      "summary": "Technicians and back office update work orders, line items and appointments until the work is completed or closed.",
+      "reads": ["WorkType", "Asset"],
+      "dml": {"WorkOrder": ["update"], "WorkOrderLineItem": ["update"], "ServiceAppointment": ["update"]},
+      "notes": ["Updates from the mobile app reach the server when the device syncs, so ordering across records can differ from the back office."],
+      "org_checks": ["Status categories mapped to each status value, because automation often keys on them."],
+      "order_source": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+    },
+    {
+      "id": "inventory-movement",
+      "name": "Inventory movement",
+      "skill": "fsl-inventory",
+      "summary": "Parts are requested, transferred, consumed on work and returned.",
+      "reads": ["ProductItem", "Location", "Product2"],
+      "dml": {"ProductRequest": ["insert", "update"], "ProductTransfer": ["insert", "update"], "ProductConsumed": ["insert"], "ReturnOrder": ["insert", "update"]},
+      "notes": ["A product item with a serial number must have a quantity on hand of 1."],
+      "org_checks": ["Which record is the system of record for stock when an ERP is integrated."],
+      "order_source": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+    },
+    {
+      "id": "workforce-availability",
+      "name": "Workforce and availability",
+      "skill": "fsl-workforce-territories",
+      "summary": "Territory memberships, shifts and absences change who can be scheduled and when.",
+      "reads": ["ServiceTerritory", "OperatingHours"],
+      "dml": {"ServiceTerritoryMember": ["insert", "update", "delete"], "ResourceAbsence": ["insert", "update", "delete"], "Shift": ["insert", "update", "delete"]},
+      "notes": ["A shift must sit fully inside a primary territory membership of its resource."],
+      "org_checks": ["Membership dates and operating hours for the resources under test."],
+      "order_source": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html"
+    }
+  ]
+}

@@ -5,6 +5,8 @@ description: Diagnose Field Service problems from symptoms, including no appoint
 
 # Field Service troubleshooting
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md`. From `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json`, select only the topics needed among fsl-core, fsl-scheduling, fsl-maintenance, fsl-mobile, fsl-security, release. Follow links to the specific official page and record the verification date, applicability and environment. Ask for missing decisive evidence when it blocks a safe implementation.
 
 1. Capture the exact symptom, record IDs, user, time zone, time of occurrence, org release, package version and whether enhanced scheduling applies. Reproduce it before changing anything.

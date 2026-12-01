@@ -1,0 +1,49 @@
+diff --git a/fsl-maintenance/main/default/classes/MaintenanceWindowService.cls b/fsl-maintenance/main/default/classes/MaintenanceWindowService.cls
+index 2969376..bb61f44 100644
+--- a/fsl-maintenance/main/default/classes/MaintenanceWindowService.cls
++++ b/fsl-maintenance/main/default/classes/MaintenanceWindowService.cls
+@@ -6,8 +6,8 @@ public with sharing class MaintenanceWindowService {
+     @InvocableMethod(label='Get visit window end' description='Returns the visit deadline for maintenance plans')
+     public static List<Datetime> deadlines(List<Id> planIds) {
+         List<Datetime> result = new List<Datetime>();
+-        for (MaintenancePlan plan : [SELECT Id, StartDate, Visit_Window_Days__c FROM MaintenancePlan WHERE Id IN :planIds]) {
+-            result.add(windowEnd(plan.StartDate, plan.Visit_Window_Days__c));
++        for (MaintenancePlan plan : [SELECT Id, StartDate, Visit_Window_In_Days__c FROM MaintenancePlan WHERE Id IN :planIds]) {
++            result.add(windowEnd(plan.StartDate, plan.Visit_Window_In_Days__c));
+         }
+         return result;
+     }
+diff --git a/fsl-maintenance/main/default/classes/WorkOrderTriggerHandler.cls b/fsl-maintenance/main/default/classes/WorkOrderTriggerHandler.cls
+index 260b825..7e1b6a0 100644
+--- a/fsl-maintenance/main/default/classes/WorkOrderTriggerHandler.cls
++++ b/fsl-maintenance/main/default/classes/WorkOrderTriggerHandler.cls
+@@ -11,12 +11,12 @@ public with sharing class WorkOrderTriggerHandler {
+             return;
+         }
+         Map<Id, MaintenancePlan> plans = new Map<Id, MaintenancePlan>(
+-            [SELECT Id, Visit_Window_Days__c FROM MaintenancePlan WHERE Id IN :planIds]
++            [SELECT Id, Visit_Window_In_Days__c FROM MaintenancePlan WHERE Id IN :planIds]
+         );
+         for (WorkOrder wo : workOrders) {
+             MaintenancePlan plan = plans.get(wo.MaintenancePlanId);
+             if (plan != null && wo.StartDate != null) {
+-                wo.EndDate = MaintenanceWindowService.windowEnd(wo.StartDate, plan.Visit_Window_Days__c);
++                wo.EndDate = MaintenanceWindowService.windowEnd(wo.StartDate, plan.Visit_Window_In_Days__c);
+             }
+         }
+     }
+diff --git a/fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_Days__c.field-meta.xml b/fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_In_Days__c.field-meta.xml
+similarity index 88%
+rename from fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_Days__c.field-meta.xml
+rename to fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_In_Days__c.field-meta.xml
+index 1024473..b2b2e8c 100644
+--- a/fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_Days__c.field-meta.xml
++++ b/fsl-maintenance/main/default/objects/MaintenancePlan/fields/Visit_Window_In_Days__c.field-meta.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+-    <fullName>Visit_Window_Days__c</fullName>
++    <fullName>Visit_Window_In_Days__c</fullName>
+     <label>Visit Window (Days)</label>
+     <type>Number</type>
+     <precision>3</precision>

@@ -5,6 +5,8 @@ description: Deliver a work item on a Salesforce codebase end to end, whatever t
 
 # Work item to Salesforce implementation and handoff
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md`. From `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json`, select only the topics needed among architecture, delivery, release, fsl-core. Follow links to the specific official page and record the verification date, applicability and environment. Ask for missing decisive evidence when it blocks a safe implementation.
 
 1. Get the work item from the first source that is available. Use a connected tracker tool if the session has one. Otherwise use the text, export or file the user provides. If nothing is written, ask for the goal, acceptance criteria and constraints. Never require a tracker connection, and do not ask the user to set one up. Record the source, the ID or title, and anything inaccessible or ambiguous.

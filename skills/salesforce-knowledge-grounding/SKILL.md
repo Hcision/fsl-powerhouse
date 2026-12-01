@@ -5,6 +5,8 @@ description: Design and test Lightning Knowledge and Agentforce Data Library gro
 
 # Lightning Knowledge grounding
 
+> Paths: `${CLAUDE_PLUGIN_ROOT}` is the FSL Powerhouse folder that holds `skills/`, `agents/`, `knowledge/` and `tools/` (in a clone or plugin install, two folders above this file), and `${CLAUDE_SKILL_DIR}` is the folder of this file. Claude Code fills them in. In other tools, resolve them from this file's location, or use the paths the FSL Powerhouse installer wrote.
+
 Read `${CLAUDE_PLUGIN_ROOT}/knowledge/research-protocol.md` before verifying product behavior. Use the knowledge-grounding entries in `${CLAUDE_PLUGIN_ROOT}/knowledge/sources.json` as starting points for live documentation. If a PDF or Help page is unreadable, find a relevant official HTML article and identify any remaining evidence gap.
 
 1. Confirm agent type, channel, org prerequisites and intended audience. Identify the approved article owner, language, publication status and visibility. Check the current Salesforce guidance for how source selection and runtime access apply to this deployment.

@@ -1,6 +1,6 @@
 {
   "name": "fsl-powerhouse",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Source-grounded Salesforce development and architecture, with a skill for every Field Service area.",
   "author": {
     "name": "FSL Powerhouse maintainers"

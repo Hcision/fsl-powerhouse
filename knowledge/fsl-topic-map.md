@@ -26,4 +26,4 @@ Every Field Service area and the skill that covers it. A skill is a playbook of 
 
 ## Related platform skills
 
-Field Service work usually also needs `apex-engineering`, `lwc-engineering`, `flow-configuration`, `salesforce-security`, `salesforce-quality` and `salesforce-release-watch`.
+Field Service work usually also needs `apex-engineering`, `lwc-engineering`, `flow-configuration`, `salesforce-security`, `salesforce-quality`, `salesforce-dependency-map` and `salesforce-release-watch`.
