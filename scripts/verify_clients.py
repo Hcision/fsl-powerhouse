@@ -164,7 +164,7 @@ def main(argv=None):
         if not binary:
             rows.append((client, "not installed", "-", "-", "-", "not run"))
             continue
-        with tempfile.TemporaryDirectory(prefix="fslp-verify-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="fslp-verify-", ignore_cleanup_errors=True) as tmp:
             home = Path(tmp) / "home"
             home.mkdir()
             env = dict(os.environ, HOME=str(home), USERPROFILE=str(home))

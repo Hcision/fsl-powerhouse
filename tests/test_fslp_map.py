@@ -42,7 +42,11 @@ class FixtureCase(unittest.TestCase):
         shutil.copytree(FIXTURE, self.project, ignore=shutil.ignore_patterns(".fslp"))
 
     def tearDown(self):
-        shutil.rmtree(self.tmp)
+        # Git marks its objects read-only, which Windows refuses to delete.
+        def writable(func, path, _):
+            os.chmod(path, 0o700)
+            func(path)
+        shutil.rmtree(self.tmp, onerror=writable)
 
 
 class ImpactTest(FixtureCase):
@@ -126,7 +130,11 @@ class ParserTest(unittest.TestCase):
         (self.src / "objects/Asset/fields/Serial_Ref__c.field-meta.xml").write_text("<CustomField><type>Text</type></CustomField>")
 
     def tearDown(self):
-        shutil.rmtree(self.tmp)
+        # Git marks its objects read-only, which Windows refuses to delete.
+        def writable(func, path, _):
+            os.chmod(path, 0o700)
+            func(path)
+        shutil.rmtree(self.tmp, onerror=writable)
 
     def write(self, name, body):
         (self.src / "classes" / name).write_text(body)
